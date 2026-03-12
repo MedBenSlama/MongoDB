@@ -14,9 +14,8 @@ db.contactlist.insertMany([
 
 db.contactlist.find().pretty()
 
-// Remplacez <ID> par un vrai _id obtenu ci-dessus
-// Exemple : ObjectId("...id...")
-db.contactlist.findOne({ _id: ObjectId("<ID>") })
+// Exemple avec un vrai _id (remplacez par celui que vous voulez tester)
+db.contactlist.findOne({ _id: ObjectId("69b2d3de46fe881dfcb143ad") })
 
 db.contactlist.find({ age: { $gt: 18 } }).pretty()
 
