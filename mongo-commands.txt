@@ -1,0 +1,35 @@
+// mongo-commands.txt
+// Copiez-collez ces commandes dans le shell MongoDB (mongosh)
+// Prenez un screenshot après chaque commande pour votre test
+
+use contact
+
+db.contactlist.insertMany([
+  { last_name: "Ben", first_name: "Moris", email: "ben@gmail.com", age: 26 },
+  { last_name: "Kefi", first_name: "Seif", email: "kefi@gmail.com", age: 15 },
+  { last_name: "Emilie", first_name: "brouge", email: "emilie.b@gmail.com", age: 40 },
+  { last_name: "Alex", first_name: "brown", age: 4 },
+  { last_name: "Denzel", first_name: "Washington", age: 3 }
+])
+
+db.contactlist.find().pretty()
+
+// Remplacez <ID> par un vrai _id obtenu ci-dessus
+// Exemple : ObjectId("...id...")
+db.contactlist.findOne({ _id: ObjectId("<ID>") })
+
+db.contactlist.find({ age: { $gt: 18 } }).pretty()
+
+db.contactlist.find({
+  age: { $gt: 18 },
+  first_name: { $regex: "ah", $options: "i" }
+}).pretty()
+
+db.contactlist.updateOne(
+  { last_name: "Kefi", first_name: "Seif" },
+  { $set: { first_name: "Anis" } }
+)
+
+db.contactlist.deleteMany({ age: { $lt: 5 } })
+
+db.contactlist.find().pretty()
